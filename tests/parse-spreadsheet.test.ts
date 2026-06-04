@@ -36,6 +36,33 @@ describe("parseSpreadsheet — English CSV", () => {
   });
 });
 
+describe("parseSpreadsheet — Vietnamese CSV (UTF-8, no BOM)", () => {
+  it("decodes Vietnamese headers as UTF-8, not cp1252", () => {
+    const csv = toCsv(
+      [
+        "Tên phiên live,Thời gian bắt đầu,Thời lượng,Lượt xem,Người xem,Đơn hàng,Doanh thu (₫)",
+        'Sale lớn,01/06/2026 20:00,1 giờ 30 phút,"12.000","3.400",150,"15.500.000 ₫"',
+      ].join("\n")
+    );
+    const result = parseSpreadsheet(csv, "vi.csv");
+    expect(result.unmatchedColumns).toEqual([]);
+    expect(result.sessions).toHaveLength(1);
+    expect(result.sessions[0].gmv_vnd).toBe(15500000);
+    expect(result.sessions[0].views).toBe(12000);
+  });
+
+  it("handles a UTF-8 BOM", () => {
+    const bom = new Uint8Array([0xef, 0xbb, 0xbf]);
+    const body = toCsv("Lượt xem,Doanh thu,Thời gian bắt đầu\n100,200000,2026-06-01 19:00");
+    const withBom = new Uint8Array(bom.length + body.length);
+    withBom.set(bom);
+    withBom.set(body, bom.length);
+    const result = parseSpreadsheet(withBom, "bom.csv");
+    expect(result.unmatchedColumns).toEqual([]);
+    expect(result.sessions).toHaveLength(1);
+  });
+});
+
 describe("parseSpreadsheet — Vietnamese XLSX", () => {
   it("parses Vietnamese headers and ₫ amounts", () => {
     const data = toXlsx([

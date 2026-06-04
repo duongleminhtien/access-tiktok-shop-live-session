@@ -43,8 +43,14 @@ npm run db:push    # reads DATABASE_URL from env
 
 # 5. Production
 vercel --prod
-# → https://tiktok-live-dashboard.vercel.app  (free domain)
+# → https://analysistiktoklivesession-th.vercel.app  (free domain)
 ```
+
+> **Note — domain after deploy:** the domain `analysistiktoklivesession-th.vercel.app` was first created as a
+> manual alias, so if a future deploy doesn't show up on it, re-point it:
+> `vercel alias set <new-deployment-url> analysistiktoklivesession-th.vercel.app`
+> (Connecting the GitHub repo in Vercel → Settings → Git makes deploys + domains fully automatic;
+> requires adding GitHub as a Login Connection on your Vercel account first.)
 
 Verify after deploy: open the URL logged-out (must redirect to /login), log in, upload a real export, check Sessions + Compare pages.
 

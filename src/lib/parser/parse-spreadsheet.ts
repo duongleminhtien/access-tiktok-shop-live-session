@@ -18,11 +18,21 @@ import { parseDuration, parseVnDateTime, vnWallTimeToUtc } from "@/lib/time";
  * converted deterministically via SSF.parse_date_code and treated as VN wall time.
  */
 export function parseSpreadsheet(data: Uint8Array | ArrayBuffer, sourceFile: string | null): ParseResult {
-  const wb = XLSX.read(data, {
-    type: data instanceof ArrayBuffer ? "array" : "buffer",
-    raw: true, // CSV: keep cells as the original text
-    cellDates: false, // XLSX: keep dates as serial numbers (converted below)
-  });
+  const bytes = data instanceof ArrayBuffer ? new Uint8Array(data) : data;
+  // ZIP ("PK") = .xlsx, CFB (D0 CF) = legacy .xls — anything else is text/CSV.
+  const isBinary = (bytes[0] === 0x50 && bytes[1] === 0x4b) || (bytes[0] === 0xd0 && bytes[1] === 0xcf);
+  const wb = isBinary
+    ? XLSX.read(bytes, {
+        type: "buffer",
+        raw: true,
+        cellDates: false, // keep dates as serial numbers (converted below)
+      })
+    : // Decode CSV as UTF-8 ourselves — SheetJS defaults BOM-less CSV to cp1252,
+      // which destroys Vietnamese headers ("Lượt xem" -> "LÆ°á»£t xem").
+      XLSX.read(new TextDecoder("utf-8").decode(bytes).replace(/^﻿/, ""), {
+        type: "string",
+        raw: true,
+      });
   const sheetName = wb.SheetNames[0];
   if (!sheetName) {
     return { sessions: [], unmatchedColumns: [], skippedRows: 0, totalRows: 0 };

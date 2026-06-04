@@ -1,0 +1,6 @@
+.env*
+.tokens/
+.team-password.txt
+.git/
+node_modules/
+tests/
