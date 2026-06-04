@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #09090f;
+  --color-panel: #11111a;
+  --color-panel-2: #161623;
+  --color-line: #23232f;
+  --color-ink: #ecedf2;
+  --color-ink-dim: #9b9dad;
+  --color-ink-faint: #62647a;
+  --color-cyan: #25f4ee;
+  --color-rose: #fe2c55;
+  --color-good: #34d399;
+  --color-warn: #fbbf24;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 80% -10%, rgba(254, 44, 85, 0.07), transparent 60%),
+    radial-gradient(900px 400px at 0% 0%, rgba(37, 244, 238, 0.06), transparent 55%),
+    var(--color-bg);
+  color: var(--color-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(254, 44, 85, 0.4);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a38 transparent;
+}
+
+/* shared primitives */
+.card {
+  background: linear-gradient(180deg, var(--color-panel-2), var(--color-panel));
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 10px;
+  padding: 0.55rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #fe2c55, #ff5c7a);
+  box-shadow: 0 4px 20px rgba(254, 44, 85, 0.25);
+  transition: opacity 0.15s ease, transform 0.05s ease;
+}
+.btn-primary:hover { opacity: 0.9; }
+.btn-primary:active { transform: translateY(1px); }
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 10px;
+  padding: 0.55rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-ink-dim);
+  border: 1px solid var(--color-line);
+  background: transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.btn-ghost:hover { color: var(--color-ink); border-color: #34344a; }
+
+.input {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--color-line);
+  background: var(--color-bg);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input:focus {
+  border-color: rgba(37, 244, 238, 0.5);
+  box-shadow: 0 0 0 3px rgba(37, 244, 238, 0.12);
+}
+
+.brand-gradient {
+  background: linear-gradient(90deg, var(--color-cyan), #7dd3fc 35%, #fda4af 65%, var(--color-rose));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
